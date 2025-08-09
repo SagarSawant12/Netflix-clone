@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <h2>Welcome to Netflix Clone</h2>
+  <img src="{% static 'images/banner.jpeg' %}" alt="Banner" style="width:100%;">
+
+  {% if user.is_authenticated %}
+    <div class="welcome-banner">
+      <h2>Welcome, {{ user.username }}!</h2>
+    </div>
+  {% endif %}
+
+  <div class="movie-section">
+      <h2>Trending Now</h2>
+      <div class="movie-row">
+          {% for movie in trending_movies %}
+          <div class="movie-card">
+              <a href="{% url 'details' movie.id %}">
+                  <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                  <p>{{ movie.title }}</p>
+              </a>
+          </div>
+          {% empty %}
+          <p>No trending movies yet.</p>
+          {% endfor %}
+      </div>
+  </div>
+
+  <div class="movie-section">
+      <h2>Top Rated</h2>
+      <div class="movie-row">
+          {% for movie in top_rated_movies %}
+          <div class="movie-card">
+              <a href="{% url 'details' movie.id %}">
+                  <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                  <p>{{ movie.title }}</p>
+              </a>
+          </div>
+          {% empty %}
+          <p>No top rated movies yet.</p>
+          {% endfor %}
+      </div>
+  </div>
+
+  <div class="movie-section">
+      <h2>New Releases</h2>
+      <div class="movie-row">
+          {% for movie in new_releases %}
+          <div class="movie-card">
+              <a href="{% url 'details' movie.id %}">
+                  <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                  <p>{{ movie.title }}</p>
+              </a>
+          </div>
+          {% empty %}
+          <p>No new releases yet.</p>
+          {% endfor %}
+      </div>
+  </div>
+{% endblock %}
